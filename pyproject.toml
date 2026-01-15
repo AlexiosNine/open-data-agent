@@ -1,0 +1,82 @@
+[build-system]
+requires = ["poetry-core>=1.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.poetry]
+name = "open-data-agent"
+version = "0.1.0"
+description = "Open-source Data Analysis Agent based on LangGraph + LangChain"
+authors = ["Open Data Agent Team"]
+license = "Apache-2.0"
+readme = "README.md"
+repository = "https://github.com/your-org/open-data-agent"
+documentation = "https://github.com/your-org/open-data-agent/docs"
+
+[tool.poetry.dependencies]
+python = "^3.11"
+
+# Core Framework
+langgraph = "^0.2.0"
+langchain = "^0.3.0"
+langchain-openai = "^0.2.0"
+langchain-anthropic = "^0.2.0"
+langchain-community = "^0.3.0"
+
+# API Framework
+fastapi = "^0.115.0"
+uvicorn = "^0.32.0"
+pydantic = "^2.10.0"
+pydantic-settings = "^2.6.0"
+sse-starlette = "^2.1.0"
+
+# Database
+sqlalchemy = "^2.0.0"
+asyncpg = "^0.30.0"
+psycopg2-binary = "^2.9.0"
+redis = "^5.2.0"
+
+# Vector Store
+pgvector = "^0.3.0"
+langchain-pgvector = "^0.2.0"
+
+# Configuration
+pyyaml = "^6.0.0"
+python-dotenv = "^1.0.0"
+
+# Python Execution
+docker = "^7.1.0"
+
+# Logging & Monitoring
+structlog = "^24.2.0"
+prometheus-client = "^0.21.0"
+
+# Testing
+pytest = "^8.3.0"
+pytest-asyncio = "^0.24.0"
+pytest-cov = "^6.0.0"
+pytest-httpx = "^0.28.0"
+
+# Utilities
+python-multipart = "^0.0.20"
+aiofiles = "^24.1.0"
+tenacity = "^9.0.0"
+
+[tool.poetry.group.dev.dependencies]
+ruff = "^0.8.0"
+mypy = "^1.14.0"
+ipython = "^8.30.0"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "W"]
+ignore = ["E501"]
+
+
+[tool.mypy]
+python_version = "3.11"
+warn_return_any = true
+warn_unused_ignores = true
+disallow_untyped_defs = true

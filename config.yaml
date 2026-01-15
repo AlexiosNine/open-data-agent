@@ -1,0 +1,66 @@
+# Open-Data-Agent 配置文件
+# 基于 LangGraph + LangChain 的开源数据分析智能体
+
+# 应用配置
+app:
+  host: "0.0.0.0"
+  port: 8000
+  debug: false
+
+# LLM 配置
+llm:
+  providers:
+    - name: "openai"
+      api_key: "${OPENAI_API_KEY}"
+      base_url: "https://api.openai.com/v1"
+      model: "gpt-4o"
+      temperature: 0.1
+    - name: "deepseek"
+      api_key: "${DEEPSEEK_API_KEY}"
+      base_url: "https://api.deepseek.com/v1"
+      model: "deepseek-chat"
+      temperature: 0.1
+  default_provider: "openai"
+  embedding_model: "text-embedding-3-small"
+
+# 数据库配置
+database:
+  management:
+    driver: "postgresql"
+    host: "${MGMT_DB_HOST:localhost}"
+    port: 5432
+    username: "${MGMT_DB_USER:postgres}"
+    password: "${MGMT_DB_PASSWORD:postgres}"
+    name: "${MGMT_DB_NAME:data_agent_db}"
+  datasources:
+    - id: "default"
+      name: "业务数据库"
+      driver: "postgresql"
+      host: "${DB_HOST:localhost}"
+      port: 5432
+      username: "${DB_USER:postgres}"
+      password: "${DB_PASSWORD:postgres}"
+      name: "${DB_NAME:business_db}"
+
+# 向量数据库配置
+vector_store:
+  provider: "pgvector"
+  connection_string: "${PGVECTOR_CONNECTION_STRING:postgresql://postgres:postgres@localhost:5432/vector_db}"
+  dimension: 1536
+  top_k: 5
+  similarity_threshold: 0.7
+
+# Python 执行器配置
+python_executor:
+  enabled: true
+  mode: "docker"
+  docker:
+    image: "continuumio/anaconda3:latest"
+    memory_limit: "2g"
+    timeout: 120
+
+# Agent 配置
+agent:
+  human_review_enabled: false
+  max_retries: 3
+  streaming_enabled: true
